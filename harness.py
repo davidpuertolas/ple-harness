@@ -20,6 +20,7 @@ import tempfile
 import time
 import uuid
 
+import engine_agy
 import prompts
 import taskbridge
 
@@ -194,6 +195,25 @@ class Engine:
         return run
 
 
+class AgyEngine(Engine):
+    """The same loop on Antigravity CLI, for the Gemini models."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.reported = {}  # conversation -> the usage agy last reported for it
+
+    async def run(self, prompt, system, *, resume=None, read_only=False, stop_before=STOP_BEFORE_SEC):
+        out = Run(session=resume or "")
+        total, made, read, calls = await engine_agy.run(self, out, prompt, system, MODEL, EFFORT, resume, read_only,
+                                                        stop_before)
+        self.tokens += total + made
+        self.model_calls += calls
+        await self.s.usage(MODEL, total, made, read)
+        await self.s.log(json.dumps({"harness": "run", "seconds": round(out.seconds), "calls": calls,
+                                     "tokens_total": self.tokens, "finished": out.finished, "error": out.error[:300]}))
+        return out
+
+
 async def check_files(session):
     """Returns the problems found in the deliverables the engine listed."""
     await session.write_file("/tmp/ple/check.py", CHECKER)
@@ -219,7 +239,7 @@ async def solve(session):
     with tempfile.TemporaryDirectory(prefix="ple-", dir=os.environ.get("HOME") or "/tmp",
                                      ignore_cleanup_errors=True) as scratch:
         async with taskbridge.Relay(session) as relay:
-            eng = Engine(session, relay, pathlib.Path(scratch), apps)
+            eng = (AgyEngine if MODEL.startswith("gemini") else Engine)(session, relay, pathlib.Path(scratch), apps)
 
             def keep(run):
                 if run.text or (run.last_text and not session.final_message):
