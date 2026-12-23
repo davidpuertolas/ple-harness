@@ -89,6 +89,7 @@ class Run:
     finished: bool = False
     pending_tool: bool = False
     seconds: float = 0
+    resets_at: float = 0    # set when the provider refused on a usage window: when it opens again
 
 
 class Engine:
@@ -138,6 +139,9 @@ class Engine:
                 for b in blocks:
                     if b.get("type") == "tool_result":
                         open_tools.discard(b.get("tool_use_id"))
+            elif kind == "rate_limit_event":
+                info = e.get("rate_limit_info") or {}
+                out.resets_at = float(info.get("resetsAt") or 0) if info.get("status") == "rejected" else 0
             elif kind == "result":
                 final.update(e.get("usage") or {})
                 out.finished = e.get("subtype") == "success" and not e.get("is_error")
@@ -179,7 +183,14 @@ class Engine:
                 return run
             if run.last_text or run.finished:  # the conversation exists: continue it
                 resume, prompt = run.session, prompts.RESUME
-            await asyncio.sleep(min(BACKOFF_SEC * 2 ** n, 300) if run.error else 0)
+            wait = min(BACKOFF_SEC * 2 ** n, 300) if run.error else 0
+            if run.resets_at:  # retrying earlier only burns the attempts
+                wait = max(wait, run.resets_at - time.time() + 30)
+                left = self.s.time_left()
+                if left is not None and left < wait + REVIEW_MIN_SEC:
+                    return run
+                await self.s.log(json.dumps({"harness": "usage window closed", "wait": round(wait)}))
+            await asyncio.sleep(wait)
         return run
 
 
