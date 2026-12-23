@@ -118,7 +118,7 @@ class Engine:
                 "--tools", "", "--mcp-config", self.config(read_only), "--strict-mcp-config",
                 "--allowedTools", "mcp__task", "--setting-sources", "", "--disable-slash-commands",
                 "--system-prompt", system, *(["--resume", resume] if resume else ["--session-id", out.session])]
-        usage, open_tools = {}, set()
+        usage, final, open_tools = {}, {}, set()
 
         async def on_line(line):
             e = json.loads(line)
@@ -139,6 +139,7 @@ class Engine:
                     if b.get("type") == "tool_result":
                         open_tools.discard(b.get("tool_use_id"))
             elif kind == "result":
+                final.update(e.get("usage") or {})
                 out.finished = e.get("subtype") == "success" and not e.get("is_error")
                 if out.finished:
                     out.text = str(e.get("result") or "").strip()
@@ -151,7 +152,9 @@ class Engine:
         out.seconds, out.pending_tool = time.monotonic() - start, bool(open_tools)
         if not out.finished and not out.error:
             out.error = "stopped by the time budget" if done.stopped else f"exit {done.code}: {done.stderr[-500:]}"
-        for u in usage.values():
+        # message events carry the count from the start of each reply, which misses most output
+        # tokens: use the run's own total, and the partial counts only when a run was cut off
+        for u in [final] if final.get("output_tokens") else usage.values():
             read, made = u.get("cache_read_input_tokens") or 0, u.get("output_tokens") or 0
             total = (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0) + read
             self.tokens += total + made

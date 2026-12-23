@@ -147,6 +147,9 @@ async def case(name, port, want, **kw):
         names = {t["name"] for b in Model.seen for t in b.get("tools", [])}
         ok &= not kw.get("fail") or any('"finished": false' in x for x in logs)
         ok &= names <= {"mcp__task__" + t for t in ("bash", "read", "view", "write", "edit")} and bool(usage)
+        if not kw.get("fail"):  # a cut run can only report what it saw
+            sent = len(Model.seen)
+            ok &= (sum(u["output_tokens"] for u in usage), sum(u["input_tokens"] for u in usage)) == (20 * sent, 150 * sent)
         print(("PASS " if ok else "FAIL ") + name, "| calls", len(Model.seen), "| end", end)
         if not ok:
             print("tools", names, "\nanswer", answer, "\n" + "\n".join(logs)[-3500:], "\n" + err[-1500:])
