@@ -1,0 +1,6 @@
+{
+  "name": "ple-harness",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {"@anthropic-ai/claude-code": "2.1.357"}
+}

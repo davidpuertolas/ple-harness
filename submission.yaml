@@ -1,0 +1,7 @@
+name: ple-harness
+model_api: google-cloud/claude-opus-5-5
+install: bash {src}/install.sh
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  EFFORT: "max"
+  REVIEW_ROUNDS: "2"
