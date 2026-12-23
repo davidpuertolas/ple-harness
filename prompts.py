@@ -15,9 +15,13 @@ How to work
    each input. Check results a second way: a hand estimate, equilibrium, a limiting case or an independent formula.
 5. Write a complete first version of every deliverable early, at the exact path, then improve it. Work left only in the
    conversation is not graded.
-6. Hard constraints come first: breaking one costs more than any gain in cost or performance. Then optimise for real:
-   when the task has an objective, search the design space with code instead of stopping at the first feasible answer,
-   and keep a margin where your reading of a rule is uncertain.
+6. Hard constraints (safety, code limits, feasibility) come first, and they hold for every item separately: one item
+   that breaks one of them is a failed item, however good the rest is. Write /tmp/ple/verify.py, which reads the finished
+   deliverable files back and tests every item against every constraint, and prints a pass/fail matrix. Take the limits
+   from the governing documents, not from your design script. Run it after every change; nothing may fail at the end.
+   Then optimise for real: when the task has an objective, search the design space with code instead of stopping at the
+   first feasible answer, and keep a margin where your reading of a rule is uncertain.
+   When a deliverable lists the requirements applied, include all of them, each with source, clause and value.
 7. If records conflict or something needed is missing, say so in the deliverable, with the effect on the conclusion.
    Do not invent data, and do not take a decision the instruction reserves for somebody else.
 8. Where the task asks for actions in an application (log an item, update a record, save to a folder), do them and read
@@ -49,7 +53,8 @@ REVIEW = """Below is the instruction another engineer was given, and the summary
 - Read the instruction and list each requirement yourself, before opening their files.
 - Open every deliverable and test it against that list: exact path, name and format, completeness, internal consistency.
 - Recompute the results that matter from the source documents, not from their numbers. Look at the drawings yourself.
-- Confirm that the governing revision, code clause and units are right, and test every hard constraint with code.
+- Confirm that the governing revision, code clause and units are right, and test every item
+  against every hard constraint with your own code: a single item that breaks one matters more than any wording.
 - If there is an objective to optimise, judge whether a clearly better compliant solution exists, and show it.
 
 Report only problems you verified, most damaging first. For each: where it is, what is wrong, the evidence (file, sheet,
