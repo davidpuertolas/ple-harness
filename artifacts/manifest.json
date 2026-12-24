@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-24T12:11:11Z",
+  "harness": {
+    "name": "ple-harness",
+    "model_api": "claude-opus-5-5",
+    "tree": null,
+    "commit": null,
+    "dirty": false
+  },
+  "tasks": {
+    "data-center-site-model": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "base-r1-sitemodel-1223-232238",
+      "trial": "data-center-site-model__BXRPsHt",
+      "ended": "ok",
+      "reward": 1.0,
+      "tree": null,
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "f45681f5599c801dced3a18f6d12ec1520b5e780"
+      },
+      "final_message": "9b8211239c53029f6fa726ab3192c7bbb991c561",
+      "deleted": [],
+      "skipped": []
+    },
+    "division-26-specifications": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "base-r1-div26-1224-070155",
+      "trial": "division-26-specifications__DqKcXEg",
+      "ended": "ok",
+      "reward": 0.495222,
+      "tree": null,
+      "files": {
+        "filesystem/final_batch4__electrical_task8_electrical_specs__blind/output/submission.zip": "b1484bda0ecfa5a3e3f6155b09a4e86fa92a96f5"
+      },
+      "final_message": "09fd24a88782947b601179dd8e00791854412ae8",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-device-takeoff": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "base-r1-takeoff-1224-070243",
+      "trial": "data-hall-device-takeoff__2PbWXyB",
+      "ended": "ok",
+      "reward": 0.365217,
+      "tree": null,
+      "files": {
+        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "107b6f59e74e7bcc711fc6acaf835f1f3c78e0e3"
+      },
+      "final_message": "2f08d9ce0438113b33b048967bed75247e3de26c",
+      "deleted": [],
+      "skipped": []
+    },
+    "foundation-strategy": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "base-r1-foundation-1223-233738",
+      "trial": "foundation-strategy__7Wj7aCc",
+      "ended": "ok; graded again from its deliverables",
+      "reward": 0.375,
+      "tree": null,
+      "files": {
+        "filesystem/dc_structural__foundation_strategy__blind/output/submission.zip": "54541ce11de87b5557edea2a3ec1e4fdd9fe29c8"
+      },
+      "final_message": "d60af118e65e4e858b96c0c4768e7443393c7d47",
+      "deleted": [],
+      "skipped": []
+    },
+    "seismic-diaphragm-shear": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "base-r1-seismic-1224-001244",
+      "trial": "seismic-diaphragm-shear__NSkRdgj",
+      "ended": "ok",
+      "reward": 0.339496,
+      "tree": null,
+      "files": {
+        "filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip": "69964dcae0eb658fcbe91f32c639509f20d81e60"
+      },
+      "final_message": "20dafc70b313852d56c029f0c5854932ef117d6c",
+      "deleted": [],
+      "skipped": []
+    },
+    "cooling-water-flush-plan": {
+      "run": "base-r1-cooling-1224-001201",
+      "trial": "cooling-water-flush-plan__ina98PA",
+      "ended": "ok",
+      "reward": 0.355556,
+      "tree": null,
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "6ea2eb34f74c3b95e318732403200fe94d4b95ea"
+      },
+      "final_message": "4ad30deccd950bc40b5c0ba836aa134bf177a539",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
