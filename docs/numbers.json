@@ -1,0 +1,128 @@
+[
+ {
+  "run": "base-r1-cooling-1224-001201",
+  "model": "Claude Opus 5.5",
+  "task": "cooling-water-flush-plan",
+  "reward": 0.355556,
+  "usd": 9.11,
+  "input_tokens": 7255204,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "base-r1-div26-1224-070155",
+  "model": "Claude Opus 5.5",
+  "task": "division-26-specifications",
+  "reward": 0.495222,
+  "usd": 28.07,
+  "input_tokens": 65156630,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "base-r1-foundation-1223-233738",
+  "model": "Claude Opus 5.5",
+  "task": "foundation-strategy",
+  "reward": 0.375,
+  "usd": 24.66,
+  "input_tokens": 54724919,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "base-r1-seismic-1224-001244",
+  "model": "Claude Opus 5.5",
+  "task": "seismic-diaphragm-shear",
+  "reward": 0.339496,
+  "usd": 13.84,
+  "input_tokens": 22090237,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "base-r1-sitemodel-1223-232238",
+  "model": "Claude Opus 5.5",
+  "task": "data-center-site-model",
+  "reward": 1.0,
+  "usd": 14.38,
+  "input_tokens": 12350659,
+  "interrupted_by_quota": false
+ },
+ {
+  "run": "base-r1-takeoff-1224-070243",
+  "model": "Claude Opus 5.5",
+  "task": "data-hall-device-takeoff",
+  "reward": 0.365217,
+  "usd": 15.75,
+  "input_tokens": 29502256,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "base-r1-witness-1224-070107",
+  "model": "Claude Opus 5.5",
+  "task": "solar-witness-test-package",
+  "reward": 0.80597,
+  "usd": 17.55,
+  "input_tokens": 41328504,
+  "interrupted_by_quota": false
+ },
+ {
+  "run": "neon-r1-cooling-1224-020216",
+  "model": "Gemini 4 Neon",
+  "task": "cooling-water-flush-plan",
+  "reward": 0.0,
+  "usd": 12.62,
+  "input_tokens": 16770171,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "neon-r1-div26-1224-054405",
+  "model": "Gemini 4 Neon",
+  "task": "division-26-specifications",
+  "reward": 0.316422,
+  "usd": 20.11,
+  "input_tokens": 60690144,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "neon-r1-foundation-1224-000948",
+  "model": "Gemini 4 Neon",
+  "task": "foundation-strategy",
+  "reward": 0.832767,
+  "usd": 21.32,
+  "input_tokens": 43420771,
+  "interrupted_by_quota": false
+ },
+ {
+  "run": "neon-r1-seismic-1224-020623",
+  "model": "Gemini 4 Neon",
+  "task": "seismic-diaphragm-shear",
+  "reward": 0.294118,
+  "usd": 11.09,
+  "input_tokens": 15728585,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "neon-r1-sitemodel-1224-001033",
+  "model": "Gemini 4 Neon",
+  "task": "data-center-site-model",
+  "reward": 1.0,
+  "usd": 6.83,
+  "input_tokens": 6404731,
+  "interrupted_by_quota": false
+ },
+ {
+  "run": "neon-r1-takeoff-1224-054448",
+  "model": "Gemini 4 Neon",
+  "task": "data-hall-device-takeoff",
+  "reward": 0.949143,
+  "usd": 9.9,
+  "input_tokens": 23701675,
+  "interrupted_by_quota": true
+ },
+ {
+  "run": "neon-r1-witness-1224-020103",
+  "model": "Gemini 4 Neon",
+  "task": "solar-witness-test-package",
+  "reward": 0.955224,
+  "usd": 8.34,
+  "input_tokens": 16502226,
+  "interrupted_by_quota": false
+ }
+]

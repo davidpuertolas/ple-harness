@@ -8,3 +8,5 @@ Claude Code (headless) as the engine, driven over the PLE serve protocol by a sm
 4. **Review** by a fresh session that has not seen the solver's reasoning, then **fix** what it can prove.
 
 Test the plumbing (scripted model, no quality claim): `.venv/bin/python tests/test_loop.py`
+
+Figures and their numbers: `docs/`, drawn by `docs/figures.py` from the saved runs.
